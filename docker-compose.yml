@@ -1,0 +1,24 @@
+# Base de datos MySQL para el perfil "mysql".
+# Uso:  docker compose up -d   y luego   mvn spring-boot:run -Dspring-boot.run.profiles=mysql
+# Credenciales solo para desarrollo local; en produccion se definen por variables de entorno.
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: petsalud-mysql
+    environment:
+      MYSQL_DATABASE: petsalud_db
+      MYSQL_USER: petsalud
+      MYSQL_PASSWORD: petsalud123
+      MYSQL_ROOT_PASSWORD: root123
+      TZ: America/Santiago
+    ports:
+      - "3306:3306"
+    volumes:
+      - petsalud-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      retries: 5
+
+volumes:
+  petsalud-data:
